@@ -1,0 +1,20 @@
+- [Home](Home)
+- [Installation](Installation)
+- [Getting started](Getting-started)
+- **Email**
+  - [Email and threading](Email-and-threading)
+  - [Notifications and background delivery](Notifications)
+  - [Configuration](Configuration)
+- **Workspace**
+  - [Calendar](Calendar)
+  - [Contacts and DAV](Contacts-and-DAV)
+  - [External calendars](External-calendars)
+- **Operations**
+  - [Security](Security)
+  - [Upgrading](Upgrading)
+  - [Migrating from MailFlow](Migrating-from-MailFlow)
+  - [Troubleshooting](Troubleshooting)
+  - [Development](Development)
+- **Reference**
+  - [V3 interface](V3-interface)
+  - [Release notes 4.0.0](Release-notes-4.0.0)
