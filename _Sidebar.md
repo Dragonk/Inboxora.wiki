@@ -17,5 +17,6 @@
   - [Development](Development)
 - **Reference**
   - [V3 interface](V3-interface)
+  - [Release notes 4.0.2](Release-notes-4.0.2)
   - [Release notes 4.0.1](Release-notes-4.0.1)
   - [Release notes 4.0.0](Release-notes-4.0.0)
