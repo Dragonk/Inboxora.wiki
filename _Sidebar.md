@@ -1,4 +1,4 @@
-- [Home](Home)
+- [Home — documentation for 4.0.3](Home)
 - [Installation](Installation)
 - [Getting started](Getting-started)
 - **Email**
@@ -9,6 +9,7 @@
   - [Calendar](Calendar)
   - [Contacts and DAV](Contacts-and-DAV)
   - [External calendars](External-calendars)
+  - [Mobile navigation](Mobile-navigation)
 - **Operations**
   - [Security](Security)
   - [Upgrading](Upgrading)
@@ -17,6 +18,7 @@
   - [Development](Development)
 - **Reference**
   - [V3 interface](V3-interface)
-  - [Release notes 4.0.2](Release-notes-4.0.2)
-  - [Release notes 4.0.1](Release-notes-4.0.1)
-  - [Release notes 4.0.0](Release-notes-4.0.0)
+  - [4.0.3 changes and release status](Release-notes-4.0.3)
+  - [4.0.2 changes and release status](Release-notes-4.0.2)
+  - [4.0.1 changes and release status](Release-notes-4.0.1)
+  - [Release notes 4.0.0 — historical](Release-notes-4.0.0)
