@@ -99,3 +99,5 @@ code.
 Inboxora is an independently developed fork of [MailFlow](https://github.com/maathimself/mailflow)
 by [maathimself](https://github.com/maathimself), licensed
 [AGPL-3.0-only](https://github.com/Dragonk/Inboxora/blob/main/LICENSE).
+
+- **4.1.0:** See [Release notes 4.1.0](Release-notes-4.1.0).
