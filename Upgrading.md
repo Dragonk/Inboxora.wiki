@@ -8,22 +8,22 @@ therefore: back up, change the version, pull, recreate.
 > unreadable.
 
 Coming from MailFlow rather than an earlier Inboxora? Use
-[**Migrating from MailFlow**](Migrating-from-MailFlow.md) instead.
+[**Migrating from MailFlow**](Migrating-from-MailFlow) instead.
 
 > **Upgrading 4.0.3 to 4.0.4 needs nothing beyond the standard steps.** 4.0.4 is a desktop-app
 > release: no migration, no new environment variable, no API or configuration change, and the
 > web/PWA and Android builds behave exactly as in 4.0.3. Only the Electron build gains the new
 > title bar, notification settings and Windows default-app support. See
-> [Release notes 4.0.4](Release-notes-4.0.4.md).
+> [Release notes 4.0.4](Release-notes-4.0.4).
 
 > **Upgrading 4.0.2 to 4.0.3 needs nothing beyond the standard steps.** 4.0.3 is a reliability
 > release: database migrations `0094`–`0100` are applied automatically when the backend starts, no
 > new environment variable is required, and antispam auto-move stays opt-in per account. See
-> [Release notes 4.0.3](Release-notes-4.0.3.md).
+> [Release notes 4.0.3](Release-notes-4.0.3).
 
 > **Upgrading 4.0.0 to 4.0.1 needs nothing beyond the standard steps.** 4.0.1 is the TypeScript
 > rewrite of the codebase: no schema migration, no new environment variable and no interface
-> change. See [Release notes 4.0.1](Release-notes-4.0.1.md).
+> change. See [Release notes 4.0.1](Release-notes-4.0.1).
 
 ## Standard upgrade
 
@@ -96,7 +96,7 @@ later IMAP copy or a new Gmail label. Nothing is required from the operator in a
 **Recommended post-upgrade steps**
 
 1. Apply the migrations and start the new version; confirm folders, mail and DAV still work.
-2. Configure a provider as [Connecting Google and Microsoft accounts](Provider-setup.md) describes, if you
+2. Configure a provider as [Connecting Google and Microsoft accounts](Provider-setup) describes, if you
    intend to use the APIs.
 3. For each Microsoft account you want on Graph: connect the Graph authorization (browser or device code),
    then migrate the account from the accounts settings.
@@ -157,7 +157,7 @@ IMAP/SMTP keeps working for every account that uses a password, including Google
 
 When an administrator does configure one:
 
-1. register the application as [Connecting Google and Microsoft accounts](Provider-setup.md) describes;
+1. register the application as [Connecting Google and Microsoft accounts](Provider-setup) describes;
 2. save the client id (and secret, where the method needs one) on the provider card, and check that the card
    reports the method as ready;
 3. each user authorizes their own account from the same card — the administrator's configuration and the
@@ -225,7 +225,7 @@ MailFlow deployment can be moved over without losing data.
 > **Only MailFlow 3.3.0 is supported as a migration source.** Newer MailFlow versions have not
 > been tested and the migration history is not compatible with them.
 
-[**Migrating from MailFlow**](Migrating-from-MailFlow.md) is the full procedure: what carries
+[**Migrating from MailFlow**](Migrating-from-MailFlow) is the full procedure: what carries
 over, the in-place and dump-and-restore routes, the database and volume naming traps that make a
 migrated instance look empty, and how to group existing mail into conversations afterwards.
 
