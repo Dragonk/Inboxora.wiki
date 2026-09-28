@@ -1,4 +1,4 @@
-- [Home — documentation for 4.1.1](Home)
+- [Home — documentation for 4.1.2](Home)
 - [Installation](Installation)
 - [Getting started](Getting-started)
 - **Email**
@@ -19,6 +19,7 @@
   - [Development](Development)
 - **Reference**
   - [V3 interface](V3-interface)
+  - [4.1.2 release notes](Release-notes-4.1.2)
   - [4.1.1 release notes](Release-notes-4.1.1)
   - [4.1.0 changes and release status](Release-notes-4.1.0)
   - [4.0.4 changes and release status](Release-notes-4.0.4)

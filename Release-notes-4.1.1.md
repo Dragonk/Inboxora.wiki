@@ -2,6 +2,10 @@
 
 **Status:** Hotfix  ·  **Release date:** 2026-09-25  ·  **Previous version:** 4.1.0
 
+## Desktop overlay sizing follow-up
+
+Installed desktop PWAs update the drag strip and scaled mail content when the window-controls-overlay height changes, even if the overlay stays visible and the window size does not change. No migration or configuration change is required. Browser regression coverage checks both cases.
+
 ## Fixed
 - **Legacy CardDAV, CalDAV and ICS sources can be removed again.** Older installations can retain local DAV or calendar-subscription projections after their original connection metadata is no longer available. These orphaned entries now expose a local removal action in Contacts and Calendar settings. Cleanup is scoped to the authenticated user, never contacts or deletes data from the remote server, and refuses current CardDAV integrations, current CalDAV/ICS sources, Google/Microsoft provider calendars and local Inboxora calendars. Existing source disconnect behaviour is unchanged, and no database migration is required. CardDAV cleanup preserves books owned directly or through collection links by a current integration, and removes orphaned books and their legacy connection in one transaction. Legacy connection metadata is retained while a preserved book still directly references it, preventing cascading deletion. No configuration change is required. PostgreSQL route regressions cover ownership protection, isolation and rollback; frontend behavioral tests cover cleanup eligibility and API selection.
 - **Graph bulk move results expose per-message failures.** If a provider move is not projected locally, the response identifies that message in `failed` and sets `ok` to false; confirmed moves still appear in `moved`. No migration or configuration change is required. Route regression tests cover failed, successful and mixed results.
@@ -55,3 +59,11 @@ The tab title shows `(N) Inboxora` when unread indicators are enabled. Supported
 No new database migration or service is introduced. The existing migration endpoint remains `0145_graph_consistency.sql`. PR13's legacy DAV/ICS cleanup and the existing Graph identity/removal protections remain unchanged.
 
 Validation before release: execute the new PostgreSQL/WebSocket regressions (not skipped), the full backend/frontend suites and the live-browser test. Then verify Graph, Gmail and IMAP with a continuously open tab, disabled notifications, read/unread on another device, lost WS events, search/threaded views, and an installed PWA's actual OS badge. Build success alone does not establish live-mailbox correctness.
+
+## Superseded storage follow-up
+
+The manual-only storage follow-up originally proposed against 4.1.1 was extended into
+the automatic background repair planned for [4.1.2](Release-notes-4.1.2).
+The published 4.1.1 image does not contain that repair. The 4.1.2 draft documents the
+new migration order, DAV token cutover, automatic journal space release, resumable
+header repair and the retained read-only/manual diagnostic commands.
