@@ -186,7 +186,7 @@ The dialog starts with **Dry run** ticked, so the first run is a report: it tell
 messages were checked and how many would change, and writes nothing. Clear the tick and start it
 again to regroup for real:
 
-![The rebuild confirmation with the dry run enabled](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/settings-rebuild-confirm-desktop.png)
+![The rebuild confirmation with the dry run enabled](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.2.0/media/screenshots/settings-rebuild-confirm-desktop.png)
 
 | Dry run | What happens |
 | --- | --- |

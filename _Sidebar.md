@@ -1,4 +1,4 @@
-- [Home — documentation for 4.1.2](Home)
+- [Home — documentation for 4.2.0](Home)
 - [Installation](Installation)
 - [Getting started](Getting-started)
 - **Email**
@@ -19,11 +19,22 @@
   - [Development](Development)
 - **Reference**
   - [V3 interface](V3-interface)
-  - [4.1.2 release notes](Release-notes-4.1.2)
-  - [4.1.1 release notes](Release-notes-4.1.1)
-  - [4.1.0 changes and release status](Release-notes-4.1.0)
-  - [4.0.4 changes and release status](Release-notes-4.0.4)
-  - [4.0.3 changes and release status](Release-notes-4.0.3)
-  - [4.0.2 changes and release status](Release-notes-4.0.2)
-  - [4.0.1 changes and release status](Release-notes-4.0.1)
-  - [Release notes 4.0.0 — historical](Release-notes-4.0.0)
+- **Releases**
+  - [4.2.0 — latest](Release-notes-4.2.0)
+  - [Development changes](Release-notes-Unreleased)
+
+<details>
+<summary>Archive</summary>
+
+[All previous release notes](Archive)
+
+- [4.1.2](Release-notes-4.1.2)
+- [4.1.1](Release-notes-4.1.1)
+- [4.1.0](Release-notes-4.1.0)
+- [4.0.4](Release-notes-4.0.4)
+- [4.0.3](Release-notes-4.0.3)
+- [4.0.2](Release-notes-4.0.2)
+- [4.0.1](Release-notes-4.0.1)
+- [4.0.0](Release-notes-4.0.0)
+
+</details>

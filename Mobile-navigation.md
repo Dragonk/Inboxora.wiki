@@ -3,7 +3,7 @@
 The same application adapts from a phone to a wide desktop. This page describes what changes and
 how to get around on a small screen.
 
-![Inboxora on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/mail-inbox-mobile.png)
+![Inboxora on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.2.0/media/screenshots/mail-inbox-mobile.png)
 
 ## Navigation position
 
@@ -14,7 +14,7 @@ changes the whole shell:
 
 | Navigation at the top | Navigation at the bottom |
 | --- | --- |
-| ![Phone shell with navigation at the top](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/mobile-navigation-top-mobile.png) | ![Phone shell with navigation at the bottom](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/mobile-navigation-bottom-mobile.png) |
+| ![Phone shell with navigation at the top](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.2.0/media/screenshots/mobile-navigation-top-mobile.png) | ![Phone shell with navigation at the bottom](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.2.0/media/screenshots/mobile-navigation-bottom-mobile.png) |
 
 ## Layout breakpoints
 

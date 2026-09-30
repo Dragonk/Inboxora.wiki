@@ -80,7 +80,7 @@ opens the newest message.
 **Conversation reader** changes the reading pane so the whole conversation is shown rather than
 one message:
 
-![Conversation reader](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/mail-conversation-desktop.png)
+![Conversation reader](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.2.0/media/screenshots/mail-conversation-desktop.png)
 
 - The newest message is expanded and the pane scrolls to it, as long as you have not started
   scrolling yourself.
@@ -99,7 +99,7 @@ reader, or a threaded list that opens single messages.
 
 | Conversation reader with the thread history expanded | The same conversation on a phone |
 | --- | --- |
-| ![Conversation reader](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/mail-conversation-desktop.png) | ![Conversation reader on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/mail-conversation-mobile.png) |
+| ![Conversation reader](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.2.0/media/screenshots/mail-conversation-desktop.png) | ![Conversation reader on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.2.0/media/screenshots/mail-conversation-mobile.png) |
 
 ## Grouping mail that already exists
 
@@ -110,18 +110,18 @@ migration from MailFlow — has no conversation yet and would appear as single m
 **Settings → Appearance → Layout → Rebuild conversations** re-runs grouping over the messages
 already in the database:
 
-![Threading settings with the conversation rebuild action](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/settings-threading-desktop.png)
+![Threading settings with the conversation rebuild action](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.2.0/media/screenshots/settings-threading-desktop.png)
 
 | Threading and rebuild settings | On a phone |
 | --- | --- |
-| ![Threading settings](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/settings-threading-desktop.png) | ![Threading settings on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/settings-threading-mobile.png) |
+| ![Threading settings](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.2.0/media/screenshots/settings-threading-desktop.png) | ![Threading settings on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.2.0/media/screenshots/settings-threading-mobile.png) |
 
 - The confirmation dialog starts with **Dry run** ticked, so the first run reports how many
   messages would change and writes nothing.
 
 | The confirmation, with the safe default already ticked | On a phone |
 | --- | --- |
-| ![Rebuild confirmation dialog](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/settings-rebuild-confirm-desktop.png) | ![Rebuild confirmation dialog on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/settings-rebuild-confirm-mobile.png) |
+| ![Rebuild confirmation dialog](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.2.0/media/screenshots/settings-rebuild-confirm-desktop.png) | ![Rebuild confirmation dialog on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.2.0/media/screenshots/settings-rebuild-confirm-mobile.png) |
 
 - Clear the tick and run it again to regroup for real. It never downloads, modifies, moves or
   deletes a message, and it can be repeated.
@@ -133,7 +133,7 @@ already in the database:
 A rebuild is a convenience, not a prerequisite: mail syncs and reads normally without it. If a
 conversation still looks wrong afterwards, check its **threading diagnostics**, or use the manual
 merge, split and lock actions. See
-[Migrating from MailFlow](Migrating-from-MailFlow.md#grouping-existing-mail) for the migration
+[Migrating from MailFlow](Migrating-from-MailFlow#grouping-existing-mail) for the migration
 walkthrough and the scripted alternative.
 
 ## Reading mail safely
@@ -159,7 +159,7 @@ walkthrough and the scripted alternative.
 
 ## Composing, replying and sending
 
-![Composer](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/mail-composer-desktop.png)
+![Composer](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.2.0/media/screenshots/mail-composer-desktop.png)
 
 - New messages, **Reply**, **Reply All** and **Forward**, with the default reply behaviour
   configurable. Replies set the correct `In-Reply-To` and `References` headers so other clients
@@ -181,7 +181,33 @@ walkthrough and the scripted alternative.
   sending twice. If the message was delivered but the copy could not be saved to the Sent
   folder, Inboxora says *Sent, but not saved to your Sent folder* rather than reporting a
   failure that would invite a duplicate.
-- There is no scheduled send, no undo-send delay and no per-user send quota.
+- Schedule send, Undo Send and mail merge use a durable server queue; see below for timing and recovery limits.
+
+## Scheduled mail and mail merge
+
+The arrow next to Send opens **Schedule send** and **Send mail merge**. Undo Send is a
+server-saved delay (0/15/30/60 seconds), not recall after provider submission. Scheduling uses
+the browser’s time zone and rejects past instants and ambiguous/nonexistent daylight-saving
+times. The server must be running for delivery; the client may be closed.
+
+**Scheduled** shares the inbox’s list, reading pane, sanitized preview and attachments.
+Selecting a row does not pause it. Edit pauses it atomically, including through autosaves,
+closing the editor or passing the old deadline. Only Send or Schedule send resumes it.
+Cancel works before worker submission and removes the queued content immediately. Once a
+provider may have accepted mail, an unclear result is **Uncertain** and is not retried
+silently. Check Sent before a deliberate retry; Dismiss purges the queue payload but does
+not recall the mail. Confirmed partial deliveries retain only rejected recipients.
+
+Mail merge sends one separate copy to each unique address across To/Cc/Bcc; every copy has
+only that recipient in To and empty Cc/Bcc. Sender, content, signature and attachment bytes
+are frozen consistently. It does not perform template personalization. At most 100 active
+queue entries per user and 100 attachments per queued message are allowed, within the usual
+provider byte limits. Small idempotency receipts remain after sent/cancelled payload cleanup.
+
+Sent status remains visible for the current visit after acknowledgement and disappears on
+a later visit. Background polling or offscreen rows do not acknowledge it. This queue behavior
+does not delete the provider’s Sent messages. Sender and default CC/BCC preferences are
+explained in [Configuration](Configuration#sender-defaults-and-scheduled-sending).
 
 ## Organising mail
 
