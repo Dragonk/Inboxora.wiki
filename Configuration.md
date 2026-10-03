@@ -172,7 +172,7 @@ appearance and selects **Always light** or **Always dark**, so an upgrade never 
 
 | Appearance on desktop | Appearance on a phone |
 | --- | --- |
-| ![Appearance settings](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.2.0/media/screenshots/settings-appearance-desktop.png) | ![Appearance settings on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.2.0/media/screenshots/settings-appearance-mobile.png) |
+| ![Appearance settings](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/settings-appearance-desktop.png) | ![Appearance settings on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/settings-appearance-mobile.png) |
 
 ## Mail behaviour
 
@@ -272,13 +272,13 @@ scoped to their owner; administrator status does not turn them into another user
 | SSO | OIDC providers and password-login control. |
 | About | Version, build identifiers, licence, diagnostics report. |
 
-![About settings](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.2.0/media/screenshots/settings-about-desktop.png)
+![About settings](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/settings-about-desktop.png)
 
 The **About** tab is where you find the running version and both build identifiers — include them
 when reporting a problem. The same panel generates the redacted diagnostics report described in
 [Troubleshooting](Troubleshooting), and it is reachable on a phone like every other tab:
 
-<img src="https://raw.githubusercontent.com/Dragonk/Inboxora/v4.2.0/media/screenshots/settings-about-mobile.png" width="280" alt="About settings on a phone">
+<img src="https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/settings-about-mobile.png" width="280" alt="About settings on a phone">
 
 ### Performance (administration)
 
@@ -328,7 +328,7 @@ conversation-audit, resolved-error and completed-outbox retention remain operati
 container stdout/stderr logs are separate; the standard Compose files rotate **3 × 10 MiB**
 per service, while custom deployments must configure their own Docker logging policy.
 
-For current migration and storage-repair guidance, see [Release notes 4.2.0](Release-notes-4.2.0).
+For current migration and upgrade guidance, see [Release notes 4.3.0](Release-notes-4.3.0).
 
 ### Mail server connection policy
 

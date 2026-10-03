@@ -1,4 +1,4 @@
-- [Home — documentation for 4.2.0](Home)
+- [Home — documentation for 4.3.0](Home)
 - [Installation](Installation)
 - [Getting started](Getting-started)
 - **Email**
@@ -12,6 +12,7 @@
   - [Mobile navigation](Mobile-navigation)
 - **Operations**
   - [Connecting Google and Microsoft accounts](Provider-setup)
+  - [External AI applications (MCP)](MCP)
   - [Security](Security)
   - [Upgrading](Upgrading)
   - [Migrating from MailFlow](Migrating-from-MailFlow)
@@ -20,7 +21,7 @@
 - **Reference**
   - [V3 interface](V3-interface)
 - **Releases**
-  - [4.2.0 — latest](Release-notes-4.2.0)
+  - [4.3.0 — latest](Release-notes-4.3.0)
   - [Development changes](Release-notes-Unreleased)
 
 <details>
@@ -28,6 +29,7 @@
 
 [All previous release notes](Archive)
 
+- [4.2.0](Release-notes-4.2.0)
 - [4.1.2](Release-notes-4.1.2)
 - [4.1.1](Release-notes-4.1.1)
 - [4.1.0](Release-notes-4.1.0)

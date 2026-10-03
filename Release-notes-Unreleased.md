@@ -1,7 +1,6 @@
 # Development changes — unreleased
 
-There are no unreleased changes after **4.2.0**.
+There are no unreleased changes after **4.3.0**.
 
-The previously documented development work shipped in
-[Release notes 4.2.0](Release-notes-4.2.0). Older versions are in [Archive](Archive).
-Future changes will be recorded here and under Unreleased in the changelog.
+For the current stable release, see [Release notes 4.3.0](Release-notes-4.3.0). Older
+versions are listed in [Archive](Archive).
