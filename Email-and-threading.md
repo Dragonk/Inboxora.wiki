@@ -80,7 +80,7 @@ opens the newest message.
 **Conversation reader** changes the reading pane so the whole conversation is shown rather than
 one message:
 
-![Conversation reader](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/mail-conversation-desktop.png)
+![Conversation reader](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.3.1/media/screenshots/mail-conversation-desktop.png)
 
 - The newest message is expanded and the pane scrolls to it, as long as you have not started
   scrolling yourself.
@@ -99,7 +99,7 @@ reader, or a threaded list that opens single messages.
 
 | Conversation reader with the thread history expanded | The same conversation on a phone |
 | --- | --- |
-| ![Conversation reader](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/mail-conversation-desktop.png) | ![Conversation reader on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/mail-conversation-mobile.png) |
+| ![Conversation reader](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.3.1/media/screenshots/mail-conversation-desktop.png) | ![Conversation reader on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.3.1/media/screenshots/mail-conversation-mobile.png) |
 
 ## Grouping mail that already exists
 
@@ -110,18 +110,18 @@ migration from MailFlow — has no conversation yet and would appear as single m
 **Settings → Appearance → Layout → Rebuild conversations** re-runs grouping over the messages
 already in the database:
 
-![Threading settings with the conversation rebuild action](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/settings-threading-desktop.png)
+![Threading settings with the conversation rebuild action](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.3.1/media/screenshots/settings-threading-desktop.png)
 
 | Threading and rebuild settings | On a phone |
 | --- | --- |
-| ![Threading settings](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/settings-threading-desktop.png) | ![Threading settings on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/settings-threading-mobile.png) |
+| ![Threading settings](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.3.1/media/screenshots/settings-threading-desktop.png) | ![Threading settings on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.3.1/media/screenshots/settings-threading-mobile.png) |
 
 - The confirmation dialog starts with **Dry run** ticked, so the first run reports how many
   messages would change and writes nothing.
 
 | The confirmation, with the safe default already ticked | On a phone |
 | --- | --- |
-| ![Rebuild confirmation dialog](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/settings-rebuild-confirm-desktop.png) | ![Rebuild confirmation dialog on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/settings-rebuild-confirm-mobile.png) |
+| ![Rebuild confirmation dialog](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.3.1/media/screenshots/settings-rebuild-confirm-desktop.png) | ![Rebuild confirmation dialog on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.3.1/media/screenshots/settings-rebuild-confirm-mobile.png) |
 
 - Clear the tick and run it again to regroup for real. It never downloads, modifies, moves or
   deletes a message, and it can be repeated.
@@ -159,7 +159,7 @@ walkthrough and the scripted alternative.
 
 ## Composing, replying and sending
 
-![Composer](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/mail-composer-desktop.png)
+![Composer](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.3.1/media/screenshots/mail-composer-desktop.png)
 
 - New messages, **Reply**, **Reply All** and **Forward**, with the default reply behaviour
   configurable. Replies set the correct `In-Reply-To` and `References` headers so other clients

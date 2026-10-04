@@ -3,15 +3,16 @@
 **Inboxora** is a self-hosted unified inbox for email, contacts and calendars, with
 IMAP/SMTP, native Google/Microsoft APIs, CalDAV and CardDAV.
 
-Latest release: **[Inboxora 4.3.0](Release-notes-4.3.0)**.
-[Downloads](https://github.com/Dragonk/Inboxora/releases/tag/v4.3.0) ·
-[Upgrading](Upgrading#upgrading-to-430) · [Archive](Archive)
+Latest release: **[Inboxora 4.3.1](Release-notes-4.3.1)**.
+[Downloads](https://github.com/Dragonk/Inboxora/releases/tag/v4.3.1) ·
+[Upgrading](Upgrading#upgrading-to-431) · [Archive](Archive)
 
-4.3.0 adds native MCP connections for external AI applications, secure in-app attachment
-previews, per-alias default CC/BCC, provider-backed search improvements and several large-mailbox
-query optimizations. MCP is disabled by default and attachment preview processing remains bounded.
+4.3.1 is a maintenance release for 4.3.0. Expanded mail threads no longer show duplicate rows
+for provider/folder copies of the same logical message, and it also includes native-provider push,
+CardDAV, message-rendering, font and CI reliability fixes. No new database migration or environment
+setting is required.
 
-![Inboxora mail list](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/mail-inbox-desktop.png)
+![Inboxora mail list](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.3.1/media/screenshots/mail-inbox-desktop.png)
 
 ## Start here
 
@@ -35,9 +36,9 @@ query optimizations. MCP is disabled by default and attachment preview processin
 
 ## Release documentation
 
-[Release notes 4.3.0](Release-notes-4.3.0) contains the current feature changes,
+[Release notes 4.3.1](Release-notes-4.3.1) contains the current maintenance changes,
 limitations and migration order. **[Archive](Archive)** contains every older release-note
-page, including 4.2.0. The Archive sidebar group is collapsed; existing page URLs and release
+page, including 4.3.0 and 4.2.0. The Archive sidebar group is collapsed; existing page URLs and release
 bookmarks remain valid. [Development changes](Release-notes-Unreleased) is reserved for
 work after the latest release.
 

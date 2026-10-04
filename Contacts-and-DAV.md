@@ -4,7 +4,7 @@ Inboxora keeps contacts in first-party address books **and** publishes them over
 same contacts appear in DAVx5, Thunderbird, iOS and Android. Calendars work the same way over
 CalDAV.
 
-![Contact details](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/contacts-desktop.png)
+![Contact details](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.3.1/media/screenshots/contacts-desktop.png)
 
 ## Address books
 
@@ -84,7 +84,7 @@ selecting a contact opens its details with an in-app Back action.
 
 | Contacts on a phone | Editor on a phone |
 | --- | --- |
-| ![Contacts on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/contacts-mobile.png) | ![Contact editor on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/contact-editor-mobile.png) |
+| ![Contacts on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.3.1/media/screenshots/contacts-mobile.png) | ![Contact editor on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.3.1/media/screenshots/contact-editor-mobile.png) |
 
 ## DAV endpoints
 
@@ -167,7 +167,7 @@ password cannot write even to a calendar set to *Read and write*, and a credenti
 collection. Giving a device less access than your own is the point — a shared tablet should not be
 able to delete your events.
 
-![DAV access settings](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/settings-dav-access-desktop.png)
+![DAV access settings](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.3.1/media/screenshots/settings-dav-access-desktop.png)
 
 ### DAVx5 on Android
 

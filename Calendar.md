@@ -4,7 +4,7 @@ Inboxora has first-class calendars: local writable calendars you own, read-only 
 imported from other services, and a generated calendar for contact dates. Month, week, work-week
 and agenda views share the same selected date and the same visibility filters.
 
-![Calendar month view](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/calendar-month-desktop.png)
+![Calendar month view](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.3.1/media/screenshots/calendar-month-desktop.png)
 
 ## Views and navigation
 
@@ -29,7 +29,7 @@ and agenda views share the same selected date and the same visibility filters.
 
 | Week on a phone | Agenda on a phone |
 | --- | --- |
-| ![Week view on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/calendar-week-mobile.png) | ![Agenda view on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/calendar-agenda-mobile.png) |
+| ![Week view on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.3.1/media/screenshots/calendar-week-mobile.png) | ![Agenda view on a phone](https://raw.githubusercontent.com/Dragonk/Inboxora/v4.3.1/media/screenshots/calendar-agenda-mobile.png) |
 
 ## Local calendars
 
