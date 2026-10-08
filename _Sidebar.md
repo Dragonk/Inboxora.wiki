@@ -1,4 +1,4 @@
-- [Home — documentation for 4.3.2](Home)
+- [Home — documentation for 4.3.3](Home)
 - [Installation](Installation)
 - [Getting started](Getting-started)
 - **Email**
@@ -21,7 +21,7 @@
 - **Reference**
   - [V3 interface](V3-interface)
 - **Releases**
-  - [4.3.2 — latest](Release-notes-4.3.2)
+  - [4.3.3 — latest](Release-notes-4.3.3)
   - [Development changes](Release-notes-Unreleased)
 
 <details>
@@ -29,6 +29,7 @@
 
 [All previous release notes](Archive)
 
+- [4.3.2](Release-notes-4.3.2)
 - [4.3.1](Release-notes-4.3.1)
 - [4.3.0](Release-notes-4.3.0)
 - [4.2.0](Release-notes-4.2.0)
