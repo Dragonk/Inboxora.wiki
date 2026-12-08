@@ -183,7 +183,7 @@ without copying or losing anything local.
 
 
 The full procedure — fields, redirect URIs, scope names and console steps — is in
-[Connecting Google and Microsoft accounts](Provider-setup). In summary:
+[Connecting Google and Microsoft accounts](Provider-setup.md). In summary:
 
 - **Entra application (Microsoft).** Register one application and add the Graph **delegated** permissions
   the features you enable need: `Mail.ReadWrite` and `Mail.Send` for the mailbox, `Calendars.ReadWrite` for

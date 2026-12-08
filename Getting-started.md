@@ -43,7 +43,7 @@ Provider-specific notes:
   password](https://myaccount.google.com/apppasswords) over IMAP/SMTP, and that stays supported. An
   administrator can additionally register a Google OAuth client to enable the **Gmail API** for mail and
   the **Calendar and People APIs** for calendars and contacts — see
-  [Connecting Google and Microsoft accounts](Provider-setup). Inboxora then *recommends* the API in the
+  [Connecting Google and Microsoft accounts](Provider-setup.md). Inboxora then *recommends* the API in the
   accounts settings, with *Ignore* and *do not show again*, but never switches an account by itself.
 
   For an app password, the account needs **2-Step Verification** and Google must offer app-password
@@ -76,7 +76,7 @@ The left sidebar is the application, and it has three destinations:
 
 Resize the list and reading panes by dragging the divider between them; Inboxora remembers the
 width. On a phone everything collapses into a single panel with a drawer (see
-[Mobile navigation](Mobile-navigation)).
+[Mobile navigation](Mobile-navigation.md)).
 
 ## 4. Decide how threads behave
 
@@ -88,7 +88,7 @@ either one on its own under **Settings → Appearance → Layout**:
 - **Conversation reader** — the reading pane shows the whole conversation instead of one
   message at a time.
 
-See [Email and threading](Email-and-threading) for what each one does.
+See [Email and threading](Email-and-threading.md) for what each one does.
 
 ## 5. Bring in contacts
 
@@ -99,14 +99,14 @@ See [Email and threading](Email-and-threading) for what each one does.
 
 Contacts that already live on a CardDAV server can be pulled in as a read-only book, and
 contacts you own are published to any DAV client that signs in with an application password.
-See [Contacts and DAV](Contacts-and-DAV).
+See [Contacts and DAV](Contacts-and-DAV.md).
 
 ## 6. Set up your calendar
 
 **Calendar → New event** creates an event in your first local calendar. From the calendar
 sidebar you can create more calendars, choose their colour and control which are visible. Add
 **CalDAV** or **ICS/webcal** subscriptions under **Manage sources** —
-see [External calendars](External-calendars).
+see [External calendars](External-calendars.md).
 
 Calendar defaults — first day of the week, working days and working hours — are in
 **Settings → Calendar**.
@@ -123,7 +123,7 @@ DAV clients never use your Inboxora login password. Instead:
 
 This works even when your account uses TOTP or SSO, and you can revoke a single device without
 touching the others. Full instructions, including the discovery URLs, are in
-[Contacts and DAV](Contacts-and-DAV).
+[Contacts and DAV](Contacts-and-DAV.md).
 
 ## 8. Choose what you want to hear about
 
@@ -135,7 +135,7 @@ touching the others. Full instructions, including the discovery URLs, are in
 
 ## Next steps
 
-- [Email and threading](Email-and-threading) — conversations, rules, snooze, search.
-- [Configuration](Configuration) — themes, fonts, language, layout, signatures.
-- [Calendar](Calendar) and [Contacts and DAV](Contacts-and-DAV).
-- [Troubleshooting](Troubleshooting) if a sync or a send does not behave.
+- [Email and threading](Email-and-threading.md) — conversations, rules, snooze, search.
+- [Configuration](Configuration.md) — themes, fonts, language, layout, signatures.
+- [Calendar](Calendar.md) and [Contacts and DAV](Contacts-and-DAV.md).
+- [Troubleshooting](Troubleshooting.md) if a sync or a send does not behave.

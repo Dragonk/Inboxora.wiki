@@ -4,7 +4,7 @@ Released **2026-10-04**.
 
 [Downloads](https://github.com/Dragonk/Inboxora/releases/tag/v4.3.1) ·
 [Changelog](https://github.com/Dragonk/Inboxora/blob/v4.3.1/docs/CHANGELOG.md) ·
-[Upgrading](Upgrading#upgrading-to-431)
+[Upgrading](Upgrading.md#upgrading-to-431)
 
 Inboxora 4.3.1 is a maintenance release for 4.3.0. It fixes duplicate rows in expanded mail
 threads and includes several provider, notification, rendering and CI reliability corrections.

@@ -95,7 +95,7 @@ notifications.
   window dragging, Windows display scaling (100 / 125 / 150 %) and the real OS toast — including
   the case where Windows has notifications switched off for Inboxora. Automated coverage stops at
   the main-process logic (with a stubbed Electron, registry and shell) and the renderer helpers;
-  the checklist is in [Notifications](Notifications). This is why the desktop artifacts are
+  the checklist is in [Notifications](Notifications.md). This is why the desktop artifacts are
   published for evaluation rather than declared production-ready.
 - The per-app Default apps page is used from Windows 11 build 22000 up. On an installation without
   the April 2023 cumulative update the parameter is ignored and the general Default apps list

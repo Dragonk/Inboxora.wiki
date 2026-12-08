@@ -21,7 +21,7 @@ Concretely, four things happened at once:
 4. **New deployment surface.** New database migrations, new endpoints, new settings, new
    credentials, and a new image contract for the release.
 
-A minor version could not honestly describe that. See [Upgrading](Upgrading) for the practical
+A minor version could not honestly describe that. See [Upgrading](Upgrading.md) for the practical
 upgrade path.
 
 ## New in 4.0.0

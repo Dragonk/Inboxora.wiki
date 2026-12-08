@@ -6,7 +6,7 @@ settings, more reliable provider synchronization, and follow-up storage repairs.
 
 [Downloads](https://github.com/Dragonk/Inboxora/releases/tag/v4.2.0) ·
 [Changelog](https://github.com/Dragonk/Inboxora/blob/v4.2.0/docs/CHANGELOG.md) ·
-[Upgrade guide](Upgrading#upgrading-to-420) · [Archive](Archive)
+[Upgrade guide](Upgrading.md#upgrading-to-420) · [Archive](Archive.md)
 
 ## Sending and sender identities
 
@@ -241,7 +241,7 @@ older image understands the migrated schema and delivery queue.
 Docker images are `ghcr.io/dragonk/inboxora-backend:4.2.0` and
 `ghcr.io/dragonk/inboxora-frontend:4.2.0`, also available as `latest` and `v4.2.0`, for Linux
 AMD64 and ARM64. Pin `INBOXORA_VERSION=4.2.0` with the supplied Compose; custom Compose files
-may use another variable such as `VERSION_TAG`. See [Upgrading](Upgrading).
+may use another variable such as `VERSION_TAG`. See [Upgrading](Upgrading.md).
 
 ## Packages, security and verification
 

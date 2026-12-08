@@ -52,7 +52,7 @@ silently inside a send worker.
 Personal **Undo Send** offers 0, 15, 30 or 60 seconds; zero is the default. The Send arrow opens
 Schedule send and Send mail merge. Scheduled messages live in **Scheduled** in the sidebar.
 Opening their preview does not pause delivery; Edit does, until Send or Schedule send is
-chosen explicitly. See [Email and threading](Email-and-threading#scheduled-mail-and-mail-merge)
+chosen explicitly. See [Email and threading](Email-and-threading.md#scheduled-mail-and-mail-merge)
 for cancellation, uncertainty and private-copy mail merge.
 
 ### DAV accounts and diagnostics
@@ -123,7 +123,7 @@ the existing mailbox sign-in.
 
 Step-by-step registration for both providers — the exact redirect URIs, environment variables,
 permissions and a troubleshooting table — is in
-[Connecting Google and Microsoft accounts](Provider-setup).
+[Connecting Google and Microsoft accounts](Provider-setup.md).
 
 ## Instant synchronisation (push)
 
@@ -134,7 +134,7 @@ Push is an administrator-level setting, not a per-user one:
 | `APP_URL` | The public address Inboxora is reached on. The provider callback URLs are derived from it (`/api/provider-webhooks/...`); HTTPS is required outside `localhost`. |
 | `PROVIDER_PUSH_ENABLED` | Off by default. With it off — or without a usable `APP_URL` — synchronisation is polling-only. |
 | `GOOGLE_PUBSUB_TOPIC` | `projects/{project}/topics/{name}`, the topic Gmail's `watch` publishes to. |
-| `GOOGLE_PUBSUB_VERIFICATION_TOKEN` | Shared secret (at least 16 characters) that authenticates a Pub/Sub push. |
+| `GOOGLE_PUBSUB_VERIFICATION_TOKEN` | Shared secret (at least 16 characters) that authenticates a Pub/Sub push. Accepted as `Authorization: Bearer`, `x-inboxora-pubsub-token`, or the legacy `?token=` query (which proxies can log). |
 | `PROVIDER_PUSH_RENEW_AHEAD_MINUTES` | How far before expiry subscriptions are renewed (default 30). |
 | `PROVIDER_PUSH_SWEEP_MS` | How often the renewal sweep runs (default 10 minutes, jittered). |
 | `PROVIDER_SYNC_HINT_DEBOUNCE_MS` | The window a burst of notifications is coalesced into one sync (default 2000 ms). |
@@ -182,7 +182,7 @@ appearance and selects **Always light** or **Always dark**, so an upgrade never 
 - **Conversation reader** — open whole conversations in the reading pane.
 - **Rebuild conversations** — re-group the mail already in your mailbox, for accounts that were
   imported or migrated from elsewhere. It always asks for confirmation and starts in dry-run
-  mode; see [Email and threading](Email-and-threading#grouping-mail-that-already-exists).
+  mode; see [Email and threading](Email-and-threading.md#grouping-mail-that-already-exists).
 - Rich text or plain-text composing, and whether the Reply button replies to the sender or to
   everyone.
 - Message previews, quick actions on hover, mobile sender avatars, and paginated or infinite
@@ -197,18 +197,17 @@ appearance and selects **Always light** or **Always dark**, so an upgrade never 
 - The notification sound — none, a built-in sound, or your own audio file.
 - The unread count badge on the app icon.
 - **Web Push**, which needs the VAPID keys from the server environment
-  ([Installation](Installation)). On iOS the app must be added to the Home Screen first.
-- **Instant notifications** (Android app only). Inboxora ships **ntfy** as a
-  UnifiedPush server on the same domain. Enter `${APP_URL}` (the origin, with no
-  path) in the ntfy app. After installing
-  the ntfy app on the phone and pointing it at that URL, the settings card shows
-  *Active* with the provider (ntfy) and the push server. If no distributor app is
-  installed it explains that one is needed and links to it; if notification
-  permission is denied it links straight to the Android settings. Without a
-  distributor, mail still syncs in the background.
+  ([Installation](Installation.md)). On iOS the app must be added to the Home Screen first.
+- **Instant notifications** (Android app only). Push is built into Inboxora: the
+  app keeps its own live WebSocket to the server, no extra app or service is
+  needed. The settings card shows *Active* with the transport, warns - with a
+  one-tap fix - when battery optimization, the exact-alarm permission or a
+  dropped socket would break delivery, and links to the channel settings where
+  the low-priority foreground card can be hidden. If notification permission is
+  denied it links straight to the Android settings.
 
-See [Notifications and background delivery](Notifications) for the transport,
-the data that does and does not pass through ntfy, the environment variables, and
+See [Notifications and background delivery](Notifications.md) for the transport,
+what the live connection carries, the environment variables, and
 device revocation.
 
 Mail that a rule marks as read never raises a sound, toast or push notification.
@@ -276,7 +275,7 @@ scoped to their owner; administrator status does not turn them into another user
 
 The **About** tab is where you find the running version and both build identifiers — include them
 when reporting a problem. The same panel generates the redacted diagnostics report described in
-[Troubleshooting](Troubleshooting), and it is reachable on a phone like every other tab:
+[Troubleshooting](Troubleshooting.md), and it is reachable on a phone like every other tab:
 
 <img src="https://raw.githubusercontent.com/Dragonk/Inboxora/main/media/screenshots/settings-about-mobile.png" width="280" alt="About settings on a phone">
 
@@ -328,7 +327,7 @@ conversation-audit, resolved-error and completed-outbox retention remain operati
 container stdout/stderr logs are separate; the standard Compose files rotate **3 × 10 MiB**
 per service, while custom deployments must configure their own Docker logging policy.
 
-For current migration and upgrade guidance, see [Release notes 4.3.3](Release-notes-4.3.3).
+For current migration and upgrade guidance, see [Release notes 4.3.4](Release-notes-4.3.4.md).
 
 ### Mail server connection policy
 

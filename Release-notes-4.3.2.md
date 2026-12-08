@@ -4,7 +4,7 @@ Released **2026-10-08**.
 
 [Downloads](https://github.com/Dragonk/Inboxora/releases/tag/v4.3.2) ·
 [Changelog](https://github.com/Dragonk/Inboxora/blob/v4.3.2/docs/CHANGELOG.md) ·
-[Upgrading](Upgrading#upgrading-to-432)
+[Upgrading](Upgrading.md#upgrading-to-432)
 
 Inboxora 4.3.2 is a maintenance release addressing conversation ingest retry queue bloat and
 clarifying storage maintenance reporting metrics (#16).

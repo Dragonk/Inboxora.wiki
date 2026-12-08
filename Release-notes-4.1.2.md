@@ -8,7 +8,7 @@ repairs Microsoft Graph legacy-alias visibility, bounds several sources of datab
 growth, and adds administrator controls for mail-body warming and data retention.
 
 Changes developed after this release are now documented in
-[Release notes 4.2.0](Release-notes-4.2.0). They are not part of the 4.1.2 binaries.
+[Release notes 4.2.0](Release-notes-4.2.0.md). They are not part of the 4.1.2 binaries.
 
 ## Highlights
 
@@ -46,7 +46,7 @@ Changes are validated atomically and apply to new maintenance/prefetch batches w
 server restart. `MAIL_BODY_PREFETCH=off` remains a server-side override and is shown in the
 UI. `STORAGE_MAINTENANCE_ENABLED=false` pauses cache/DAV maintenance but not the independent
 operational/security log retention. Docker stdout/stderr rotation remains a Compose/host
-setting and is not changed by this page. See [Configuration](Configuration#performance-administration).
+setting and is not changed by this page. See [Configuration](Configuration.md#performance-administration).
 
 ## Account and unified-inbox navigation performance
 

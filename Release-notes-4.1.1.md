@@ -63,7 +63,7 @@ Validation before release: execute the new PostgreSQL/WebSocket regressions (not
 ## Superseded storage follow-up
 
 The manual-only storage follow-up originally proposed against 4.1.1 was extended into
-the automatic background repair planned for [4.1.2](Release-notes-4.1.2).
+the automatic background repair planned for [4.1.2](Release-notes-4.1.2.md).
 The published 4.1.1 image does not contain that repair. The 4.1.2 draft documents the
 new migration order, DAV token cutover, automatic journal space release, resumable
 header repair and the retained read-only/manual diagnostic commands.

@@ -164,10 +164,10 @@ own tables. Carry `ENCRYPTION_KEY` across exactly as before.
    under **Settings → Appearance**.
 5. **Create DAV application passwords** for each phone and desktop client under
    **Settings → DAV access**. They did not exist in MailFlow; see
-   [Contacts and DAV](Contacts-and-DAV).
+   [Contacts and DAV](Contacts-and-DAV.md).
 6. **Add your calendars.** Local calendars start empty and CalDAV/ICS sources must be added under
-   the calendar panel — see [Calendar](Calendar) and
-   [External calendars](External-calendars).
+   the calendar panel — see [Calendar](Calendar.md) and
+   [External calendars](External-calendars.md).
 
 ### Grouping existing mail
 
@@ -284,6 +284,6 @@ supported source to 3.3.0.
 
 ## See also
 
-- [Upgrading](Upgrading) — the ordinary upgrade path between Inboxora releases.
-- [Installation](Installation) — deployment requirements and environment reference.
-- [Troubleshooting](Troubleshooting) — when something does not come across.
+- [Upgrading](Upgrading.md) — the ordinary upgrade path between Inboxora releases.
+- [Installation](Installation.md) — deployment requirements and environment reference.
+- [Troubleshooting](Troubleshooting.md) — when something does not come across.

@@ -1,6 +1,347 @@
-# Development changes — unreleased
+# Development changes - unreleased
 
-There are no unreleased changes after **4.3.3**.
+Not released yet. This page collects the changes that will become the release notes of the next
+release.
 
-For the current stable release, see [Release notes 4.3.3](Release-notes-4.3.3). Older
-versions are listed in [Archive](Archive).
+[Downloads](https://github.com/Dragonk/Inboxora/releases) -
+[Changelog](https://github.com/Dragonk/Inboxora/blob/main/docs/CHANGELOG.md) -
+[Upgrading](Upgrading.md)
+
+## Android deep-link and intent gating
+
+An `inboxora://` or `mailto:` intent can be sent by any installed app, so it is treated as
+untrusted input. The Android shell now accepts only the published routes (`compose`, `calendar`,
+`contacts`, `sync`) in the exact `inboxora://<route>` shape, rejects credentials, ports, queries,
+fragments and extra path segments, and drops links longer than 8 KiB. Queued intents are handed to
+the WebView only after the web app reports a signed-in, unlocked session; the queue is released once
+and cleared when the configured server changes. The web layer re-checks the session before running
+an action, so an intent that outlives a logout or lock does not act in a later session.
+
+### Validation
+
+`InboxoraDeepLinkTest` covers the accepted routes, rejected schemes/authorities, oversized URLs and
+the mailto limit; the frontend session gate is covered by `nativeActionSecurity.test.ts`. Frontend
+typecheck and ESLint pass. The Android sources were syntax-checked only: this checkout has no
+Capacitor/AndroidX artifacts, so the Gradle Android build was not run.
+
+## Frontend dependency security patch
+
+The frontend production dependencies are patched for the advisories that made the
+`npm audit --omit=dev --audit-level=high` CI gate fail. There are no application changes and no
+version bump in this patch.
+
+## Backend dependency security patch
+
+The backend production dependencies are patched for the advisories that made the
+`npm audit --omit=dev --audit-level=high` CI gate fail. `npm audit --omit=dev` reports no
+vulnerabilities after the patch. The only code changes are the call sites the dependency upgrades
+required; there is no application version bump.
+
+AD
+AD
+## OIDC provider TLS scoping
+
+`allow_insecure` on an SSO provider no longer turns off TLS certificate verification for
+every OIDC request. Certificate and hostname checks are skipped only for the provider's
+discovery document and signing keys, and only on the origins of those configured
+endpoints. The authorization-code exchange always verifies the certificate, so the client
+secret and the PKCE verifier are never sent to a peer that was not authenticated.
+
+A provider with a self-signed certificate therefore keeps working when its CA is trusted,
+through `OIDC_CA_CERT` (the PEM itself or a path to a PEM file) or the Node-wide
+`NODE_EXTRA_CA_CERTS`. Without a trusted CA, login stops at the token exchange with
+"Token exchange failed" instead of silently accepting any certificate. A plain-HTTP token
+endpoint is refused as well.
+## Android cleartext traffic restricted
+
+The Android app no longer permits unencrypted HTTP to any host. The manifest dropped
+`android:usesCleartextTraffic="true"` and now points at `res/xml/network_security_config.xml`:
+cleartext is denied by default and allowed only for `localhost`, `127.0.0.1` and `10.0.2.2` (the
+Android emulator's alias for the development machine). HTTPS is not affected. The OIDC/SSO redirect
+flow in the WebView runs over HTTPS and needs no additional exception.
+
+### Self-hosted servers reached over HTTP
+
+The setup screen already accepted plain HTTP only for loopback and private (RFC 1918) addresses,
+behind an explicit "unencrypted connection" warning. With the platform policy in place, only
+`localhost`, `127.0.0.1` and `10.0.2.2` remain reachable over cleartext: `http://192.168.x.x`,
+`http://172.16-31.x.x` and `http://10.x.x.x` (except `10.0.2.2`) no longer connect - WebView pages,
+API requests and the native live-push WebSocket all follow the same policy. Serve that server over
+HTTPS with a certificate the device trusts, or reach it at localhost through a tunnel or `adb
+reverse`. This is a conscious restriction of this change, not something to work around by
+re-enabling global cleartext.
+n
+## SSRF host validation
+
+Outbound fetches that resolve through `resolveForConnection` (mail unsubscribe links, calendar
+subscriptions, CardDAV discovery, web-push delivery) now parse IPv6 numerically before deciding
+whether a host is private. The whole `::ffff:0:0/96` mapped range, the `::/96` compatible range, the
+NAT64 prefix `64:ff9b::/96`, ULA, link-local, multicast, the complete Teredo prefix and 6to4
+addresses embedding a private IPv4 are refused.
+
+Because those ranges are rejected as a whole, a **public** IPv4 embedded in them (for example
+`64:ff9b::808:808` or a mapped public address) is refused too. An operator whose service is
+reachable only through such a form must address it by its ordinary hostname or a direct IPv4/IPv6
+address instead.
+
+`resolveForConnection` also fails closed: a DNS answer with no address is refused instead of
+falling through to the platform resolver, except where an operator explicitly allows private
+hosts. That is specific to its callers: `validateHost` (used when a calendar source is registered)
+still accepts an empty answer, and the ICS fetch uses `safeFetch` with the system resolver, so a
+public host resolved only through `/etc/hosts` keeps working.
+
+A stored web-push endpoint is revalidated on every delivery, not only when it was registered. When
+that lookup fails, the subscription is skipped for this notification - logged as
+`Skipping push subscription <id>: endpoint host is not allowed` - and stays stored, so the next
+notification tries again; the skipped notification itself is not retried.
+
+### Validation
+
+`backend/src/services/hostValidation.test.ts` covers the numeric IPv6 forms (`::ffff:7f00:1`,
+`::ffff:a9fe:a9fe`, `::`, NAT64), the fail-closed empty DNS answer and the `allowPrivate` exception;
+`pushNotifications.test.ts` covers the pre-delivery endpoint check. The full backend suite and
+`tsc --noEmit` pass.
+n
+
+AD
+## Desktop update verification
+
+A downloaded desktop update is now rejected when it cannot be verified, instead of being
+accepted silently.
+
+- **Linux (AppImage, deb, rpm):** the only check Inboxora can perform is the SHA-256 digest
+  published with the release asset. A release without a published digest is now refused with a
+  clear error; previously the digest check was skipped and the file was opened. An unsupported
+  digest format is an error on every platform, never a reason to skip the check.
+- **Windows and macOS:** the Authenticode publisher match (Windows) and the Apple TeamIdentifier
+  match (macOS) remain mandatory, so a missing digest does not by itself block the update there.
+  When a digest is published it is now always verified, in addition to the signature.
+- The update is verified again immediately before it is launched, so a file replaced between the
+  download and the install is still caught.
+
+### Known safe limitations
+
+- The digest comes from the same GitHub release metadata as the download URL. It protects against
+  a corrupted, truncated or swapped artifact, but not against a compromised release account; the
+  Windows/macOS code signatures are the check that covers that. Linux packages have no signature
+  that Inboxora can verify, so a compromised release account is not detectable there.
+- On Android the APK digest pre-check remains optional: the system package installer enforces that
+  an update is signed by the same key as the installed app.
+
+### Validation
+
+`frontend/packages/electron/update-security.test.cjs` covers a missing digest on Linux, a matching
+and a mismatching digest, an unsupported digest, a mandatory signature on Windows/macOS with or
+without a digest, and a digest mismatch rejecting before the signature check. `node --test
+frontend/packages/electron/*.test.cjs` passes (48 tests).
+## Caddy frontend TLS verification
+
+The bundled Caddy profile no longer disables TLS verification on its hop to the frontend
+container (`tls_insecure_skip_verify` in `Caddyfile` and in the inline Caddyfile of
+`docker-compose.ghcr.yml`). Caddy validates the certificate nginx serves on port 443 against a
+trusted CA and checks the name in that certificate:
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `FRONTEND_TLS_MODE` | `verify` | `verify` validates the certificate; `insecure` restores the old unverified hop and is an explicit opt-in. |
+| `FRONTEND_TLS_CA_CERT` | `/etc/caddy/certs/cert.pem` | CA certificate used for validation, inside the Caddy container. The default is the frontend certificate itself, which is self-signed unless you supply your own. |
+| `FRONTEND_TLS_SERVER_NAME` | `localhost` | DNS name expected in the frontend certificate. The certificate that the frontend generates on first start covers `localhost`. |
+
+The Caddy service mounts `./certs` read-only, so the same `cert.pem`/`key.pem` that nginx uses
+(and, optionally, a `ca.crt`) are available to Caddy. If you replace the generated certificate
+with a CA-signed one, put the CA in `./certs` and set `FRONTEND_TLS_CA_CERT=/etc/caddy/certs/ca.crt`
+plus `FRONTEND_TLS_SERVER_NAME` to the DNS name in that certificate. If the CA or certificate is
+missing or does not match, Caddy refuses to start or logs the proxy TLS error instead of silently
+accepting the connection.
+
+The `caddy` service is also back in both compose files (profile `https`). It had been removed
+together with the ntfy service although `docker-compose.https.yml`, the `Caddyfile` and the
+installation docs still referenced it.
+
+### Known safe limitations
+
+- Caddy reads the CA certificate and the frontend certificate once at startup. Restart the Caddy
+  container after regenerating the frontend certificate.
+- `FRONTEND_TLS_MODE=insecure` disables verification for the internal hop by design; it is the
+  only way to get the previous behavior and should be temporary.
+- The Caddy profile still requires `DOMAIN`, `ACME_EMAIL` and `APP_URL`, and ports 80/443 on the
+  host. With `docker-compose.ghcr.yml` the frontend also publishes 80/443 by default, so change
+  `APP_PORT`/`APP_HTTP_PORT` or use an overlay before enabling the profile.
+
+### Validation
+
+- `caddy validate` (caddy:2-alpine, v2.11.9) accepts the repository `Caddyfile` in both
+  `FRONTEND_TLS_MODE=verify` and `insecure`, and rejects an unknown mode.
+- The inline Caddyfile rendered from `docker-compose.ghcr.yml` validates the same way.
+- `docker compose config` accepts `docker-compose.yml`, `docker-compose.ghcr.yml` and the
+  `docker-compose.https.yml` overlay.
+- An end-to-end check with nginx serving the generated self-signed certificate confirmed that
+  Caddy completes the verified hop (the certificate trusted as its own CA, server name
+  `localhost`) and rejects it when the CA is not trusted.
+n
+
+## Security
+
+- Gmail Pub/Sub webhook token: the endpoint accepted the shared token only from
+  `x-inboxora-pubsub-token` or a `token` query parameter, and the query string is
+  part of the request line every reverse proxy writes to its access log. The
+  token is now also accepted as `Authorization: Bearer <token>` (preferred where
+  the sender can set headers), a query token is stripped from the request URL as
+  soon as it is read and logs a single warning that does not contain it, and the
+  shipped nginx configurations log `/api/provider-webhooks/` by path only. The
+  query form remains supported because Google Pub/Sub push cannot set custom
+  headers; existing subscriptions keep working unchanged.
+- `dompurify` 3.4.17 -> 3.5.1: template-expression bypasses when sanitized output is reparsed
+  (nested `<form>` and orphaned end tags).
+- `i18next` 26.0.8 -> 26.7.2: `deepExtend` recursed into inherited built-ins, allowing shared
+  built-in objects to be corrupted (denial of service).
+- `react-router-dom` 7.18.4 -> 7.18.7: `react-router` advisories for a denial of service during
+  SSR route-manifest path expansion and prototype pollution through the vendored turbo-stream
+  deserializer.
+- `mermaid` 11.17.2 -> 12.2.0: mermaid 11 pinned `katex ^0.16`, which is affected by a
+  trust-restriction bypass through existing prototype pollution; mermaid 12.2.0 depends on
+  `katex ^0.18`. The package is pinned exactly (no caret) because mermaid 12.3.0 removed
+  `[ ] ( ) { } |` from flowchart edge IDs, so diagrams such as `A e[1]@--> B` would no longer
+  parse.
+- `ws` 8.21.0 -> 8.23.1: memory exhaustion through unbounded automatic pong responses.
+- `cross-spawn` 7.0.6 -> 7.1.2: command injection on Windows when spawning batch files or
+  arguments containing backslashes before a quote.
+- `@hono/node-server` 2.1.3 -> 2.1.11 and `hono` 4.13.12 -> 4.13.23: a backslash in the request
+  path bypassing path-based access control at a reverse proxy, a process crash on an unhandled
+  `ECONNRESET` during WebSocket upgrade, and mount/router middleware, CSRF, form-validator and
+  CSS-helper issues.
+- `fast-xml-parser` 5.10.1 -> 5.12.1: quadratic-time (ReDoS-class) denial of service while
+  validating XML.
+- `archiver` 7.0.1 -> 8.0.0: archiver 7 pulled the vulnerable `glob`/`minimatch` chain through
+  `archiver-utils`; archiver 8 uses `readdir-glob`, whose `minimatch ^10` dependency is overridden
+  to `^11.0.8` to clear the remaining minimatch advisories (globparts amplification and
+  `minimatch.escape()` mismatch). The lockfile marks `minimatch` as a production dependency so
+  `npm ci --omit=dev` keeps it for `readdir-glob`. The attachment ZIP route now loads the named
+  `ZipArchive` export with a dynamic import (archiver 8 no longer provides the callable default
+  export) and constructs it; the dynamic import also keeps the backend starting on the whole
+  declared Node range (`>=22 <23`), including 22.0-22.11 where `require()` of an ES module is not
+  enabled by default. The ZIP output is unchanged.
+- `mailparser` 3.9.32 -> 3.15.2: it now bundles `nodemailer` 10.6.3 instead of 10.0.13, fixing
+  addressparser advisories where a nested comment, a semicolon in a quoted string or a `>` in a
+  quoted local part could turn display text into a recipient. The package now ships its own types,
+  in which `AttachmentStream.release` is nullable after use, so Inboxora calls it optionally.
+
+## Container hardening (Docker Compose)
+
+`docker-compose.yml` and `docker-compose.ghcr.yml` now apply conservative container hardening.
+No environment variable, port, volume or default `user:` mapping changed, so existing installations
+keep working; recreate the containers (`docker compose up -d`) to adopt the settings.
+
+- `security_opt: no-new-privileges` on the frontend, backend, PostgreSQL and Redis services
+  (ClamAV already had it).
+- Frontend (nginx) and backend: read-only root filesystem with writable `tmpfs` mounts for the
+  paths they actually write - `/var/cache/nginx`, `/var/run` and `/tmp` for nginx, `/tmp` for the
+  backend (PDF trust-list cache and preview trust-list refresh). The frontend certificate
+  directory stays a bind-mounted volume, so the self-signed certificate is still generated.
+- Backend: `cap_drop: ALL`. It runs as the unprivileged `node` user and binds port 3000, so it
+  needs no Linux capabilities.
+- Deliberately unchanged: PostgreSQL and Redis keep their existing `user:` configuration (the
+  `${PUID:-0}:${PGID:-0}` mapping in `docker-compose.yml`, none in the GHCR file), volumes and
+  writable data directories; they are stateful and a read-only root filesystem or dropped
+  capabilities would break their entrypoints. The frontend keeps its capabilities because
+  nginx binds ports 80/443 and starts workers as the `nginx` user.
+## Session cookie lifetime and rolling refresh
+
+The session cookie no longer keeps one fixed 7-day expiry from sign-in. It is now
+rolling: every authenticated response re-issues it, so normal use keeps a session
+alive, while an abandoned browser, a shared computer or a stolen cookie stops
+working after an idle window. The idle window defaults to **24 hours**, and a
+session is destroyed after an absolute **7 days** however active it is. Both are
+configurable:
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `SESSION_IDLE_TIMEOUT_MINUTES` | `1440` (24 h) | Inactivity after which the session expires. |
+| `SESSION_ABSOLUTE_TIMEOUT_DAYS` | `7` | Hard cap on a session's total lifetime. |
+
+Invalid or non-positive values keep the default, and the idle window never
+exceeds the absolute lifetime. The absolute deadline is stored on the session, so
+a rolling refresh cannot extend a session past it; a session found past the
+deadline is destroyed and its cookie cleared.
+
+In production, a request that arrives through the trusted HTTPS proxy
+(`req.secure`, derived from `X-Forwarded-Proto` with `trust proxy`) upgrades the
+cookie to `Secure`, even when the stored session was created over cleartext, and a
+`Secure` cookie is never downgraded. Cleartext HTTP deployments keep working
+without `Secure`, so local/homelab access over plain HTTP is not broken - but it
+should stay on a trusted network.
+
+The cookie name is unchanged (`connect.sid`), so the upgrade signs nobody out.
+A `__Host-` prefixed cookie is deliberately not used yet: renaming the cookie
+would invalidate every existing session at once and needs a coordinated release.
+
+Existing sessions adopt the absolute deadline on their first request after the
+upgrade (so they last at most 7 more days) and the idle window on the same
+request.
+
+### Validation
+
+`backend/src/middleware/sessionSecurity.test.ts` covers the environment parsing
+(defaults, invalid values, idle capped by absolute), the cookie attributes
+(`HttpOnly`, `SameSite=Lax`, `Secure` only over HTTPS), rolling re-issue, the
+upgrade to `Secure` on HTTPS in production without a downgrade over cleartext, and
+that a session past its absolute deadline is destroyed and its cookie cleared.
+Backend `tsc --noEmit` and ESLint pass.
+
+## Known safe limitations
+
+- Android cleartext is limited to `localhost`, `127.0.0.1` and `10.0.2.2`; IPv6 loopback `::1` and
+  other private addresses are not exempt. Use `localhost` or `127.0.0.1` for local development.
+- `mermaid` stays at 12.2.0 until the bracketed edge-ID syntax is restored upstream or the
+  diagrams are migrated; the mermaid API used by Inboxora (`initialize`/`render`) is unchanged.
+- `minimatch` is forced to `^11.0.8` for `readdir-glob` through an npm override even though
+  `readdir-glob` declares `^10.2.2`; the archiver directory-walk path was exercised separately and
+  works with minimatch 11.
+AD
+- No database migration, configuration change or application version change is part of this
+  patch.
+- OIDC discovery and signing keys are still read without certificate verification when
+  `allow_insecure` is on and no CA is trusted. A man-in-the-middle can block or confuse the
+  login, but cannot obtain the client secret: the token endpoint is contacted with a verified
+  certificate.
+- When the OIDC discovery document was not verified, the token endpoint must stay on the
+  issuer's own origin (the configured, pinned host). A provider that serves tokens from a
+  different origin needs its CA trusted so the document itself is verified.
+- No database migration or application version change is part of this patch; the Compose
+  hardening is a container configuration change only.
+- An operator who extends the frontend or backend images with writes outside the paths covered by
+  the new `tmpfs` mounts (`/tmp`, plus nginx's `/var/cache/nginx` and `/var/run`) must add a matching
+  `tmpfs` mount or volume.
+n
+
+## Validation
+
+- Frontend and backend `npm audit --omit=dev --audit-level=high` report no vulnerabilities.
+- Frontend typecheck, lint, the full unit suite (3969 passed), the i18n suite (2699 passed) and the
+  production build passed.
+- The Mermaid attachment e2e test passed against the built app, and `mermaid.parse` accepts
+  `flowchart TD\nA e[1]@--> B` on mermaid 12.2.0.
+- Backend typecheck, lint, the full unit suite (4366 passed, 819 skipped) and the production build
+  passed; the attachment ZIP test (`mail.graphBody.test.ts`) passes with archiver 8.
+- In a scratch directory, `npm ci --omit=dev` with npm 10.9.4 (the npm shipped with Node 22)
+  installed the production tree and `import('archiver')` resolved.
+AD
+AD
+- OIDC TLS scoping: backend typecheck and ESLint are clean; the OIDC route suites pass (33
+  tests, including origin scoping, foreign-origin refusal, token-endpoint verification and
+  `OIDC_CA_CERT` trust). The full backend suite reports 4374 passed / 819 skipped and only the
+  known local `mail.graphBody` failure caused by the old `archiver` install in this checkout
+  (it passes in CI). The frontend i18n suite passes (2699 tests).
+- Android cleartext policy: the edited manifest and `network_security_config.xml` parse as XML,
+  `aapt2 compile` accepts the full Android resource tree, and the new
+  `NetworkSecurityConfigTest` passes (2 tests). A full Gradle Android build was not run in the fix
+  worktree because the generated Capacitor plugin project and `node_modules` are not present
+  there; the Android CI job runs `:app:testDebugUnitTest`, `:app:lintDebug` and
+  `:app:assembleDebug`.
+n
+- `docker compose config` succeeds for `docker-compose.yml`, `docker-compose.ghcr.yml` and the
+  ClamAV/HTTPS overlays. A local `nginx:alpine` container with the hardened settings (read-only root
+  filesystem, `no-new-privileges`, `tmpfs` on `/var/cache/nginx`, `/var/run`, `/tmp`) starts and serves
+  with worker processes as `nginx`, and a Node process with `cap_drop: ALL` writes to the `/tmp`
+  `tmpfs`. The full stack was not started as part of the change.
+n

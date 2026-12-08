@@ -4,7 +4,7 @@ Released **2026-10-03**.
 
 [Downloads](https://github.com/Dragonk/Inboxora/releases/tag/v4.3.0) ·
 [Changelog](https://github.com/Dragonk/Inboxora/blob/v4.3.0/docs/CHANGELOG.md) ·
-[Upgrading](Upgrading#upgrading-to-430)
+[Upgrading](Upgrading.md#upgrading-to-430)
 
 Inboxora 4.3.0 is a feature release centered on two large additions: a native **Model Context
 Protocol (MCP)** integration for external AI applications and a secure **attachment preview
@@ -83,7 +83,7 @@ Slow providers no longer make an ordinary next page look like a failed search. T
 normal pagination from incomplete coverage and reports partial/provider-error state explicitly.
 The UI retries bounded provider work instead of immediately showing a false empty result.
 
-See **[External AI applications (MCP)](MCP)** for setup, proxy requirements, scopes, client
+See **[External AI applications (MCP)](MCP.md)** for setup, proxy requirements, scopes, client
 examples, approval semantics, search limits and troubleshooting.
 
 ## Attachment previews
@@ -184,7 +184,7 @@ access is not wanted.
 Docker images now contain the preview runtime and its pinned native/Python dependencies. Optional
 ClamAV remains a separate service.
 
-Set `INBOXORA_VERSION=4.3.0` and follow [Upgrading](Upgrading#upgrading-to-430).
+Set `INBOXORA_VERSION=4.3.0` and follow [Upgrading](Upgrading.md#upgrading-to-430).
 
 ## Published artifacts
 
@@ -212,4 +212,4 @@ Android APK/AAB; and signed SHA-256 checksums. No macOS package is published.
 - PDF signature validation reports the current cryptographic/trust evidence; it is not a legal
   certification of the document or signer.
 
-Older release notes are available in [Archive](Archive).
+Older release notes are available in [Archive](Archive.md).

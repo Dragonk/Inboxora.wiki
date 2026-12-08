@@ -140,7 +140,7 @@ reports, audit notes and one-off regression scripts do not belong in the tree â€
 into the relevant Wiki page, into [`docs/CHANGELOG.md`](https://github.com/Dragonk/Inboxora/blob/main/docs/CHANGELOG.md),
 or into the commit message that fixed the issue. Git history keeps the full record.
 
-The 4.0.1 TypeScript migration is recorded in [Release notes 4.0.1](Release-notes-4.0.1) and
+The 4.0.1 TypeScript migration is recorded in [Release notes 4.0.1](Release-notes-4.0.1.md) and
 [`docs/CHANGELOG.md`](https://github.com/Dragonk/Inboxora/blob/main/docs/CHANGELOG.md); it has no
 separate root-level audit reports.
 
@@ -148,7 +148,7 @@ separate root-level audit reports.
 
 - `docs/wiki/` is the reviewed source of the Wiki. Any user-visible behaviour, configuration or
   troubleshooting change must update the relevant page in the same change set.
-- Pages use relative links such as `[Calendar](Calendar)`. The publication script rewrites
+- Pages use relative links such as `[Calendar](Calendar.md)`. The publication script rewrites
   them to Wiki page names, so keep internal links relative and free of paths.
 - Cross-check a claim against the behaviour first; the Wiki is documentation, not a wish list.
   If something is not implemented, say so explicitly (for example: mail merge does not
@@ -169,7 +169,7 @@ separate root-level audit reports.
   styles; email HTML keeps its own isolated renderer.
 - `v3-interface.spec.ts` checks both behaviour and image references at desktop, tablet and mobile
   sizes. Fixtures freeze date/time and locale, use synthetic data and wait for self-hosted fonts.
-  See [V3 interface](V3-interface) for the feature mapping and regression coverage.
+  See [V3 interface](V3-interface.md) for the feature mapping and regression coverage.
 - Keep API responses and file formats compatible: DAV resource names, sync tokens and legacy
   storage keys are contracts, not implementation details. The retained legacy identifiers are
   recorded in `docs/technical-identifier-audit.md`.
@@ -198,7 +198,7 @@ application change:
 - conversation/migration paths additionally select the dedicated PostgreSQL upgrade/regression/
   scale workflow;
 - full-stack production changes select real-app Playwright;
-- ntfy, UnifiedPush, nginx and compose paths select the push-stack workflow;
+- nginx and compose paths are shared runtime inputs and select full validation;
 - unknown/shared build or CI inputs deliberately fall back to the full validation set.
 
 This routing is a safety optimisation, not a relaxation of required checks. Each workflow keeps a

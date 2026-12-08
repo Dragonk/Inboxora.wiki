@@ -139,13 +139,13 @@ shows the title above and the body below, and the card sits between them:
 **Contact dates** is a generated, read-only calendar. Birthdays and anniversaries stored on your
 contacts appear as all-day yearly events, including dates stored **without a year**, which repeat
 in every matching year. Its name and colour can be changed per user, and it can be hidden like
-any other calendar. See [Contacts and DAV](Contacts-and-DAV).
+any other calendar. See [Contacts and DAV](Contacts-and-DAV.md).
 
 ## Imported calendars
 
 Calendars that come from another server — **CalDAV** (writable back to that server once enabled),
 **ICS/webcal** (read-only by nature) or a connected provider — see
-[External calendars](External-calendars) — are **read-only until you enable write-back for that
+[External calendars](External-calendars.md) — are **read-only until you enable write-back for that
 calendar**. With write-back off, an imported event opens in a preview without editing controls; with it
 on, an edit is sent to the source first and the local copy changes only after the source confirms. An
 ICS/webcal feed stays read-only whatever you select, because it has no write channel.
@@ -165,7 +165,7 @@ treat it like a password.
 
 The same calendars are available over CalDAV, which is how DAVx5, Thunderbird and iOS/Android
 calendars sync them. Clients sign in with a **DAV application password**, never your login
-password — see [Contacts and DAV](Contacts-and-DAV).
+password — see [Contacts and DAV](Contacts-and-DAV.md).
 
 ## Collection removal and rediscovery
 

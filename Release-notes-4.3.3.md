@@ -4,7 +4,7 @@ Released **2026-10-08**.
 
 [Downloads](https://github.com/Dragonk/Inboxora/releases/tag/v4.3.3) ·
 [Changelog](https://github.com/Dragonk/Inboxora/blob/v4.3.3/docs/CHANGELOG.md) ·
-[Upgrading](Upgrading#upgrading-to-433)
+[Upgrading](Upgrading.md#upgrading-to-433)
 
 Inboxora 4.3.3 is a hotfix release addressing system status bar and display cutout overlap on Android 15+ edge-to-edge screens and mobile WebViews.
 

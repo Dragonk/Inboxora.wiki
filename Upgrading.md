@@ -8,22 +8,22 @@ therefore: back up, change the version, pull, recreate.
 > unreadable.
 
 Coming from MailFlow rather than an earlier Inboxora? Use
-[**Migrating from MailFlow**](Migrating-from-MailFlow) instead.
+[**Migrating from MailFlow**](Migrating-from-MailFlow.md) instead.
 
 > **Upgrading 4.0.3 to 4.0.4 needs nothing beyond the standard steps.** 4.0.4 is a desktop-app
 > release: no migration, no new environment variable, no API or configuration change, and the
 > web/PWA and Android builds behave exactly as in 4.0.3. Only the Electron build gains the new
 > title bar, notification settings and Windows default-app support. See
-> [Release notes 4.0.4](Release-notes-4.0.4).
+> [Release notes 4.0.4](Release-notes-4.0.4.md).
 
 > **Upgrading 4.0.2 to 4.0.3 needs nothing beyond the standard steps.** 4.0.3 is a reliability
 > release: database migrations `0094`–`0100` are applied automatically when the backend starts, no
 > new environment variable is required, and antispam auto-move stays opt-in per account. See
-> [Release notes 4.0.3](Release-notes-4.0.3).
+> [Release notes 4.0.3](Release-notes-4.0.3.md).
 
 > **Upgrading 4.0.0 to 4.0.1 needs nothing beyond the standard steps.** 4.0.1 is the TypeScript
 > rewrite of the codebase: no schema migration, no new environment variable and no interface
-> change. See [Release notes 4.0.1](Release-notes-4.0.1).
+> change. See [Release notes 4.0.1](Release-notes-4.0.1.md).
 
 ## Standard upgrade
 
@@ -45,7 +45,7 @@ cp .env .env.backup
 
 A readable archive is a basic check, not a substitute for testing a restore. Keep the
 backup and matching `.env` securely outside the database volume. Then set
-`INBOXORA_VERSION=4.3.3` in the existing `.env` when using the supplied GHCR Compose file.
+`INBOXORA_VERSION` in the existing `.env` to the version you are deploying when using the supplied GHCR Compose file.
 A custom Compose may instead use `VERSION_TAG`; change the variable it actually references.
 Do not overwrite secrets, rename the database or recreate its volume.
 
@@ -59,6 +59,155 @@ docker compose logs --tail=100 backend
 Replace all backend replicas together. Allow startup migrations to finish before directing
 users to the new application, then check its health through the configured public URL.
 
+## Upgrading to 4.4.8
+
+From 4.4.7, use the standard upgrade steps and deploy matching backend and frontend
+**4.4.8** images. No database migration and no new configuration. Android 4.4.8 uses
+`versionCode 4040800`. See [Release notes 4.4.8](Release-notes-4.4.8.md).
+
+## Upgrading to 4.4.7
+
+From 4.4.6, use the standard upgrade steps and deploy matching backend and frontend
+**4.4.7** images. The migration chain (through `0176`) is applied by the backend at startup;
+for a rolling deployment apply it first. No new required configuration: the session
+lifetime can be tuned with `SESSION_IDLE_TIMEOUT_MINUTES` and
+`SESSION_ABSOLUTE_TIMEOUT_DAYS`, and `OIDC_CA_CERT`, `FRONTEND_TLS_*` and
+`INBOXORA_NO_SANDBOX` are optional. Android 4.4.7 uses `versionCode 4040700`.
+Cleartext HTTP is now limited to `localhost`, `127.0.0.1` and `10.0.2.2` on Android.
+See [Release notes 4.4.7](Release-notes-4.4.7.md).
+
+## Upgrading to 4.4.6
+
+From 4.4.5, use the standard upgrade steps and deploy matching backend and frontend
+**4.4.6** images. There are no functional changes to the application, no database
+migration, no new environment variable and no compose change; 4.4.6 is a security-only
+patch release for Docker base packages and `certifi`. Android 4.4.6 uses
+`versionCode 4040600`. See
+[Release notes 4.4.6](Release-notes-4.4.6.md).
+
+## Upgrading to 4.4.5
+
+From 4.4.4, use the standard upgrade steps and deploy matching backend and frontend
+**4.4.5** images or install the updated desktop/Android apps. There is no database
+migration, no new environment variable and no compose change. Android 4.4.5 uses
+`versionCode 4040500`. See
+[Release notes 4.4.5](Release-notes-4.4.5.md).
+
+## Upgrading to 4.4.4
+
+From 4.4.3, use the standard upgrade steps and deploy matching backend and frontend
+**4.4.4** images or install the updated desktop/Android apps. There is no database
+migration, no new environment variable and no compose change. Android 4.4.4 uses
+`versionCode 4040400`. See
+[Release notes 4.4.4](Release-notes-4.4.4.md).
+
+## Upgrading to 4.4.3
+
+From 4.4.2, use the standard upgrade steps and deploy matching backend and frontend
+**4.4.3** images or install the updated desktop/Android apps. There is no database
+migration, no new environment variable and no compose change. Android 4.4.3 uses
+`versionCode 4040300`; update the APK so its bundled web build pans the pinch-zoomed
+message view horizontally with one finger. See
+[Release notes 4.4.3](Release-notes-4.4.3.md).
+
+## Upgrading to 4.4.2
+
+From 4.4.1, use the standard upgrade steps and deploy matching backend and frontend
+**4.4.2** images or install the updated desktop/Android apps. There is no database
+migration, no new environment variable and no compose change. Android 4.4.2 uses
+`versionCode 4040200`; update the APK so its bundled web build keeps one-finger
+panning of the zoomed message view and the Gmail-style localized notifications.
+See [Release notes 4.4.2](Release-notes-4.4.2.md).
+
+## Upgrading to 4.4.1
+
+From 4.4.0, use the standard upgrade steps and deploy matching backend and frontend
+**4.4.1** images or install the updated desktop/Android apps. There is no database
+migration, no new environment variable and no compose change. Android 4.4.1 uses
+`versionCode 4040100`; update the APK so its bundled web build keeps pinch zoom
+working. See [Release notes 4.4.1](Release-notes-4.4.1.md).
+
+## Upgrading to 4.4.0
+
+From 4.3.8, use the standard upgrade steps and deploy matching backend and frontend
+**4.4.0** images or install the updated desktop/Android apps. There is no database
+migration, no new environment variable and no compose change. Android 4.4.0 uses
+`versionCode 4040000`; update the APK so its bundled web build includes the
+mail-reading improvements. See [Release notes 4.4.0](Release-notes-4.4.0.md).
+
+## Upgrading to 4.3.8
+
+From 4.3.7, use the standard upgrade steps and deploy matching backend and frontend
+**4.3.8** images or install the updated desktop/Android apps. There is no database
+migration, no new environment variable and no compose change. Android 4.3.8 uses
+`versionCode 4030800`; updating the APK is recommended so notification channels exist
+right after a reboot, and the web build fixes the phone-width reminder settings. See
+[Release notes 4.3.8](Release-notes-4.3.8.md).
+
+## Upgrading to 4.3.7
+
+From 4.3.6, use the standard upgrade steps and deploy matching backend and frontend **4.3.7**
+images or install the updated desktop/Android apps. Normal startup automatically applies
+**0172** and **0173** (both additive):
+
+- `0172_live_push_transport.sql` moves existing `unifiedpush` device registrations to the
+  built-in `live` transport - the app re-registers on its next start anyway.
+- `0173_calendar_notify_mode.sql` adds the per-calendar `notify_mode` column that the
+  reminder delivery cascade inherits through.
+
+There is no new environment variable; Android 4.3.7 uses `versionCode 4030700`, and reliable
+live push needs the new APK. See [Release notes 4.3.7](Release-notes-4.3.7.md).
+
+> **Warning: the compose deployment changes shape in 4.3.7.** The `ntfy` service, its volume
+> and the `docker-compose.external-ntfy.yml` override are gone from the compose files, so the
+> old push container survives the upgrade until you remove it yourself:
+>
+> ```bash
+> docker rm -f mailflow-ntfy
+> docker volume ls | grep -i ntfy
+> docker volume rm <project>_ntfy_data
+> ```
+>
+> The `docker volume rm` name is whatever the `docker volume ls` line shows - the prefix is
+> your compose project name. Delete `PUSH_BASE_URL`, `PUSH_ALLOW_PRIVATE_ENDPOINTS` and any
+> `NTFY_*` keys from `.env`; they are ignored from now on. If you run your own reverse proxy in
+> front of Inboxora, it must pass WebSocket upgrades for `/api/push/native/ws` (and `/ws`) with
+> a long read timeout - the bundled nginx uses 24 h - and must not strip the path: the Android
+> live push socket rides through that route.
+
+## Upgrading to 4.3.6
+
+From 4.3.5, use the standard upgrade steps and deploy matching backend and frontend **4.3.6**
+images or install the updated desktop/Android apps. Normal startup automatically applies **0171**:
+
+- `0171_calendar_reminder_settings.sql` adds reminder columns to `calendars`
+  (`notify_enabled`, `notify_minutes`) and the `calendar_event_reminder_overrides` table
+  for per-event reminder overrides; every change is additive.
+
+There is no new environment variable. Android 4.3.6 uses `versionCode 4030600`; live push
+and calendar reminders need the new APK. Desktop and Android packages are attached to the
+GitHub release after their signed build workflow completes. See
+[Release notes 4.3.6](Release-notes-4.3.6.md).
+
+## Upgrading to 4.3.5
+
+From 4.3.4, use the standard upgrade steps and deploy matching backend and frontend **4.3.5**
+images. There is no database migration and no new environment variable.
+
+Android 4.3.5 uses `versionCode 4030500`. Desktop and Android packages are attached to the GitHub
+release after their signed build workflow completes. See [Release notes 4.3.5](Release-notes-4.3.5.md).
+
+## Upgrading to 4.3.4
+
+From 4.3.3, use the standard upgrade steps and deploy matching backend and frontend **4.3.4**
+images or install the updated desktop/Android apps. Normal startup automatically applies **0170**:
+
+- `0170_expose_external_collections_over_dav.sql` updates `calendars`, `address_books`, and `integration_collections`
+  where `dav_mode = 'off'` to `'read_write'`, exposing existing external collections over CalDAV and CardDAV.
+
+Android 4.3.4 uses `versionCode 4030400`. Desktop and Android packages are attached to the GitHub
+release after their signed build workflow completes. See [Release notes 4.3.4](Release-notes-4.3.4.md).
+
 ## Upgrading to 4.3.3
 
 From 4.3.2, use the standard upgrade steps and deploy matching backend and frontend **4.3.3**
@@ -68,7 +217,7 @@ this release.
 This hotfix restores system status bar and display cutout spacing on Android 15+ edge-to-edge screens and mobile WebViews, and falls back CSS safe-area variables to Capacitor-injected custom properties.
 
 Android 4.3.3 uses `versionCode 4030300`. Desktop and Android packages are attached to the GitHub
-release after their signed build workflow completes. See [Release notes 4.3.3](Release-notes-4.3.3).
+release after their signed build workflow completes. See [Release notes 4.3.3](Release-notes-4.3.3.md).
 
 ## Upgrading to 4.3.2
 
@@ -84,7 +233,7 @@ with exponential backoff, auto-resolving failures upon successful ingest and ret
 during operational maintenance (#16). It also clarifies storage maintenance delta metrics.
 
 Android 4.3.2 uses `versionCode 4030200`. Desktop and Android packages are attached to the GitHub
-release after their signed build workflow completes. See [Release notes 4.3.2](Release-notes-4.3.2).
+release after their signed build workflow completes. See [Release notes 4.3.2](Release-notes-4.3.2.md).
 
 ## Upgrading to 4.3.1
 
@@ -97,7 +246,7 @@ logical mail through multiple physical folders, the expanded list shows it once.
 keeps each physical copy for provider synchronization and read/star/move/archive actions.
 
 Android 4.3.1 uses `versionCode 4030100`. Desktop and Android packages are attached to the GitHub
-release after their signed build workflow completes. See [Release notes 4.3.1](Release-notes-4.3.1).
+release after their signed build workflow completes. See [Release notes 4.3.1](Release-notes-4.3.1.md).
 
 ## Upgrading to 4.3.0
 
@@ -115,11 +264,11 @@ replaced, and no mailbox/calendar/address-book recreation is required.
 If enabling MCP, verify the public `APP_URL`, HTTPS termination and forwarded scheme before issuing
 tokens. The supplied proxy accepts MCP credentials on its internal HTTP hop only when the trusted
 TLS proxy sends `X-Forwarded-Proto: https`. Keep `MCP_ENABLED` false if external AI access is not
-needed. See [External AI applications (MCP)](MCP).
+needed. See [External AI applications (MCP)](MCP.md).
 
 The Docker backend now contains the document-preview runtime and its pinned native/Python
 dependencies. Optional ClamAV is a separate private service; enabling it is not required for
-4.3.0. Review [Release notes 4.3.0](Release-notes-4.3.0) for supported preview formats,
+4.3.0. Review [Release notes 4.3.0](Release-notes-4.3.0.md) for supported preview formats,
 resource limits and signature-trust behavior.
 
 Android 4.3.0 uses `versionCode 4030000`. Desktop and Android packages are attached to the GitHub
@@ -129,7 +278,7 @@ release after their signed build workflow completes.
 
 From 4.1.2, normal startup applies **0150 through 0166 in filename order**, with no 0157
 file. The complete list and purpose of each file are in
-[Release notes 4.2.0](Release-notes-4.2.0#upgrade-requirements). This includes sender and
+[Release notes 4.2.0](Release-notes-4.2.0.md#upgrade-requirements). This includes sender and
 recipient defaults, the durable sending/flag queues, collection lifecycle, DAV account
 associations and invitation aliases. Older installations first apply the intervening chain.
 Already-applied matching migrations are not repeated.
@@ -164,7 +313,7 @@ any deliberate retry. Rollback means restoring a matching application/database b
 older image is not guaranteed to understand new queue states or the migrated schema.
 
 Earlier release-specific guidance is retained below for installations upgrading from those
-versions. Historical feature descriptions are not the current feature list; see [Archive](Archive).
+versions. Historical feature descriptions are not the current feature list; see [Archive](Archive.md).
 
 ## Upgrading to 4.1.2
 
@@ -184,8 +333,8 @@ Administrators should review **Settings → Administration → Performance** aft
 defaults are safe for a normal installation: 25 visible message bodies prefetched, 30-day body
 cache/DAV history, 10,000 DAV entries per collection, 90-day authentication logs, 30-day
 conversation audit, and 7-day resolved-ingest/outbox-payload history. See
-[Configuration](Configuration#performance-administration) and
-[Release notes 4.1.2](Release-notes-4.1.2).
+[Configuration](Configuration.md#performance-administration) and
+[Release notes 4.1.2](Release-notes-4.1.2.md).
 
 ## Upgrading to 4.1.0
 
@@ -236,7 +385,7 @@ later IMAP copy or a new Gmail label. Nothing is required from the operator in a
 **Recommended post-upgrade steps**
 
 1. Apply the migrations and start the new version; confirm folders, mail and DAV still work.
-2. Configure a provider as [Connecting Google and Microsoft accounts](Provider-setup) describes, if you
+2. Configure a provider as [Connecting Google and Microsoft accounts](Provider-setup.md) describes, if you
    intend to use the APIs.
 3. For each Microsoft account you want on Graph: connect the Graph authorization (browser or device code),
    then migrate the account from the accounts settings.
@@ -297,7 +446,7 @@ IMAP/SMTP keeps working for every account that uses a password, including Google
 
 When an administrator does configure one:
 
-1. register the application as [Connecting Google and Microsoft accounts](Provider-setup) describes;
+1. register the application as [Connecting Google and Microsoft accounts](Provider-setup.md) describes;
 2. save the client id (and secret, where the method needs one) on the provider card, and check that the card
    reports the method as ready;
 3. each user authorizes their own account from the same card — the administrator's configuration and the
@@ -368,7 +517,7 @@ MailFlow deployment can be moved over without losing data.
 > **Only MailFlow 3.3.0 is supported as a migration source.** Newer MailFlow versions have not
 > been tested and the migration history is not compatible with them.
 
-[**Migrating from MailFlow**](Migrating-from-MailFlow) is the full procedure: what carries
+[**Migrating from MailFlow**](Migrating-from-MailFlow.md) is the full procedure: what carries
 over, the in-place and dump-and-restore routes, the database and volume naming traps that make a
 migrated instance look empty, and how to group existing mail into conversations afterwards.
 

@@ -9,7 +9,7 @@ works in practice and what the rest of the mail side offers.
 - Multiple IMAP/SMTP accounts can be added, edited, reordered, disabled and reconnected.
 
 **Mail has one transport: IMAP/SMTP, for every provider.** The Google and Microsoft API connections described
-in [Connecting Google and Microsoft accounts](Provider-setup) serve **contacts and calendars**; they do not
+in [Connecting Google and Microsoft accounts](Provider-setup.md) serve **contacts and calendars**; they do not
 send or receive mail, and connecting one does not change how a mailbox is reached. Gmail keeps working with an
 app password, and Microsoft mail needs the API connection *for the mailbox sign-in* — a different use of the
 same authorization — rather than for the messages themselves. There is therefore no second mail transport to
@@ -133,7 +133,7 @@ already in the database:
 A rebuild is a convenience, not a prerequisite: mail syncs and reads normally without it. If a
 conversation still looks wrong afterwards, check its **threading diagnostics**, or use the manual
 merge, split and lock actions. See
-[Migrating from MailFlow](Migrating-from-MailFlow#grouping-existing-mail) for the migration
+[Migrating from MailFlow](Migrating-from-MailFlow.md#grouping-existing-mail) for the migration
 walkthrough and the scripted alternative.
 
 ## Reading mail safely
@@ -207,7 +207,7 @@ provider byte limits. Small idempotency receipts remain after sent/cancelled pay
 Sent status remains visible for the current visit after acknowledgement and disappears on
 a later visit. Background polling or offscreen rows do not acknowledge it. This queue behavior
 does not delete the provider’s Sent messages. Sender and default CC/BCC preferences are
-explained in [Configuration](Configuration#sender-defaults-and-scheduled-sending).
+explained in [Configuration](Configuration.md#sender-defaults-and-scheduled-sending).
 
 ## Organising mail
 
@@ -253,7 +253,7 @@ Supported operators include:
 - A WebSocket streams new messages, flag changes, folder updates, sync completion and errors to
   the open app, reconnecting on its own.
 - **Web Push** notifies installed apps and phones about new inbox mail; it requires the VAPID
-  keys described in [Installation](Installation). Messages silenced by a rule do not
+  keys described in [Installation](Installation.md). Messages silenced by a rule do not
   notify.
 - The notification sound is configurable, and you can upload your own.
 

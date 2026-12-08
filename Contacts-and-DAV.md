@@ -49,7 +49,7 @@ Contacts support the standard vCard fields:
 - Dates are stored as `YYYY-MM-DD`, and dates without a year are stored as `--MM-DD` and repeat
   every year.
 - Birthday and anniversary dates appear automatically in the read-only **Contact dates**
-  calendar described in [Calendar](Calendar).
+  calendar described in [Calendar](Calendar.md).
 - If a rich field is empty, Inboxora falls back to the stored vCard, so fields written by a DAV
   client appear without re-importing.
 

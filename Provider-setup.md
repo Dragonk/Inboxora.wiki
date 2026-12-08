@@ -40,7 +40,7 @@ id (or `consumers`) when the application is registered as single-tenant. The val
 is placed in a URL, and an unusable value falls back to `common` rather than being sent.
 
 Set the variables in the same environment file the server reads at start-up (see
-[Installation](Installation)), then restart the container. The readiness shown on the provider cards is
+[Installation](Installation.md)), then restart the container. The readiness shown on the provider cards is
 read from the environment, so a card that says the API is not configured means the variable is missing from
 the running process, not that the values need re-saving.
 
@@ -320,9 +320,12 @@ appearance in Inboxora, and it needs a public HTTPS endpoint:
    `gmail-api-push@system.gserviceaccount.com` the **Publisher** role on it, and create a **push**
    subscription whose endpoint is
    `https://<APP_URL>/api/provider-webhooks/gmail?token=<GOOGLE_PUBSUB_VERIFICATION_TOKEN>`. Set
-   `GOOGLE_PUBSUB_TOPIC` and `GOOGLE_PUBSUB_VERIFICATION_TOKEN` (at least 16 characters). Inboxora calls
-   `users.watch` for the mailbox, stores the watch expiry, and renews it daily — Google requires at least one
-   renewal every seven days.
+   `GOOGLE_PUBSUB_TOPIC` and `GOOGLE_PUBSUB_VERIFICATION_TOKEN` (at least 16 characters). Pub/Sub push
+   cannot set custom headers, so the token has to travel in the URL; keep it out of access logs (the
+   shipped nginx configs log this path without a query string) and prefer
+   `Authorization: Bearer <token>` for senders that can set headers. Inboxora calls `users.watch` for the
+   mailbox, stores the watch expiry, and renews it daily — Google requires at least one renewal every seven
+   days.
 4. **Google Calendar** needs no extra configuration beyond `APP_URL`: Inboxora opens one push channel per
    calendar collection that is enabled and has been pulled, stores its expiry, renews it before it lapses and
    stops the previous channel when it replaces one.
@@ -463,4 +466,4 @@ After configuring a provider, confirm all four:
 
 Real-provider acceptance (a live Google or Microsoft application, and a real mailbox migration) is **NOT
 RUN** in the environment this documentation was prepared in; see the
-[4.1.0 release notes](Release-notes-4.1.0) for what that means.
+[4.1.0 release notes](Release-notes-4.1.0.md) for what that means.
